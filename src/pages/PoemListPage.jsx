@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Settings, Grid3X3, Heart, BookOpen } from 'lucide-react';
 import poemsData from '../data/poems.json';
-import { PoemCard } from '../components';
+import { PoemCard, SettingsPanel } from '../components';
 import { useLocalStorage, usePoemProgress } from '../hooks';
 
 const filters = [
@@ -24,6 +24,7 @@ export function PoemListPage() {
     currentStage: '0-2',
   });
   const [activeFilter, setActiveFilter] = useState('all');
+  const [showSettings, setShowSettings] = useState(false);
   const { favorites, toggleFavorite, isFavorite, getReadCount, isLearned } = usePoemProgress();
 
   // 根据当前阶段和筛选条件过滤诗词
@@ -71,7 +72,10 @@ export function PoemListPage() {
             </p>
           </div>
 
-          <button className="p-2 hover:bg-text-secondary/10 rounded-full transition-colors">
+          <button 
+            onClick={() => setShowSettings(true)}
+            className="p-2 hover:bg-text-secondary/10 rounded-full transition-colors"
+          >
             <Settings className="w-6 h-6 text-text-primary" />
           </button>
         </div>
@@ -137,6 +141,9 @@ export function PoemListPage() {
           </div>
         )}
       </main>
+
+      {/* 设置面板 */}
+      <SettingsPanel isOpen={showSettings} onClose={() => setShowSettings(false)} />
     </div>
   );
 }

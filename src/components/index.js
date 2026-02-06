@@ -4,3 +4,4 @@ export { PoemCard } from './PoemCard';
 export { TTSPlayer } from './TTSPlayer';
 export { AnnotationPanel } from './AnnotationPanel';
 export { PinyinToggle } from './PinyinToggle';
+export { SettingsPanel } from './SettingsPanel';

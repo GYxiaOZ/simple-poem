@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Heart, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeft, Heart, Volume2, VolumeX, Settings } from 'lucide-react';
 import poemsData from '../data/poems.json';
-import { PinyinText, TTSPlayer, AnnotationPanel, PinyinToggle } from '../components';
+import { PinyinText, TTSPlayer, AnnotationPanel, PinyinToggle, SettingsPanel } from '../components';
 import { useLocalStorage, usePoemProgress, useTTS } from '../hooks';
 
 export function PoemDetailPage() {
@@ -20,6 +20,7 @@ export function PoemDetailPage() {
   
   const { favorites, toggleFavorite, isFavorite, recordRead } = usePoemProgress();
   const [selectedWord, setSelectedWord] = useState(null);
+  const [showSettings, setShowSettings] = useState(false);
   const [hasRecorded, setHasRecorded] = useState(false);
 
   // TTS Hook
@@ -89,6 +90,14 @@ export function PoemDetailPage() {
           </button>
 
           <div className="flex items-center gap-2">
+            {/* 设置按钮 */}
+            <button 
+              onClick={() => setShowSettings(true)}
+              className="p-2 hover:bg-text-secondary/10 rounded-full transition-colors"
+            >
+              <Settings className="w-6 h-6 text-text-primary" />
+            </button>
+
             {/* 拼音切换 */}
             <PinyinToggle 
               showPinyin={settings.showPinyin} 
@@ -204,6 +213,9 @@ export function PoemDetailPage() {
         annotation={selectedWord?.annotation}
         onClose={() => setSelectedWord(null)}
       />
+
+      {/* 设置面板 */}
+      <SettingsPanel isOpen={showSettings} onClose={() => setShowSettings(false)} />
     </div>
   );
 }
