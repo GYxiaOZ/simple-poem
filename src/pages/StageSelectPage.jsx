@@ -11,7 +11,7 @@ const stages = [
     title: '韵律感知',
     description: '简单韵律，感受古诗之美',
     icon: Baby,
-    color: 'bg-accent-green',
+    color: 'bg-[#4CAF50]',
     poemCount: 15,
   },
   {
@@ -20,7 +20,7 @@ const stages = [
     title: '画面理解',
     description: '生动场景，理解诗意画面',
     icon: Flower2,
-    color: 'bg-accent',
+    color: 'bg-[#FF9800]',
     poemCount: 18,
   },
   {
@@ -29,7 +29,7 @@ const stages = [
     title: '理解赏析',
     description: '深入理解，培养文学素养',
     icon: GraduationCap,
-    color: 'bg-blue-400',
+    color: 'bg-[#2196F3]',
     poemCount: 17,
   },
 ];
