@@ -49,11 +49,12 @@ export function PoemDetailPage() {
     }
   }, [poem, recordRead, hasRecorded]);
 
-  // 切换诗歌时重置状态
+  // 切换诗歌时重置状态并回到顶部
   useEffect(() => {
     setHasRecorded(false);
     setSelectedWord(null);
     stop();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [id, stop]);
 
   // 清理TTS
