@@ -129,10 +129,10 @@ export function PoemDetailPage() {
             {/* 播放按钮 */}
             <button
               onClick={handlePlay}
-              className={`p-2 rounded-full transition-colors ${
+              className={`p-2 rounded-full transition-all duration-200 border-2 ${
                 isPlaying
-                  ? 'bg-accent text-white'
-                  : 'hover:bg-text-secondary/10 text-text-primary'
+                  ? 'bg-accent text-[#1a1a1a] border-accent shadow-md'
+                  : 'hover:bg-text-secondary/10 text-text-primary border-transparent'
               }`}
             >
               {isPlaying ? (
