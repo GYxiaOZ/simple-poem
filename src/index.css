@@ -1,22 +1,48 @@
 @import "tailwindcss";
 
+/* Light theme (default) */
 :root {
-  /* Light theme */
   --bg-primary: #FFFDF5;
+  --bg-secondary: #FFF8E7;
   --bg-card: #FFFFFF;
+  --bg-hover: #FFF3D6;
+  
   --text-primary: #333333;
   --text-secondary: #666666;
+  --text-muted: #999999;
+  
   --accent: #FFB347;
+  --accent-hover: #FFA726;
   --accent-green: #90EE90;
+  --accent-green-hover: #81C784;
+  
+  --border: #E8E0D0;
+  --shadow: rgba(0, 0, 0, 0.1);
 }
 
+/* Dark theme */
 [data-theme="dark"] {
   --bg-primary: #1A1A2E;
-  --bg-card: #252540;
+  --bg-secondary: #252540;
+  --bg-card: #2D2D4A;
+  --bg-hover: #353555;
+  
   --text-primary: #E8E8E8;
-  --text-secondary: #A0A0A0;
+  --text-secondary: #B0B0B0;
+  --text-muted: #808080;
+  
   --accent: #FFA726;
+  --accent-hover: #FF9800;
   --accent-green: #81C784;
+  --accent-green-hover: #66BB6A;
+  
+  --border: #3D3D5C;
+  --shadow: rgba(0, 0, 0, 0.3);
+}
+
+/* Apply theme variables */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 body {
@@ -29,4 +55,29 @@ body {
 
 #root {
   min-height: 100vh;
+}
+
+/* Utility classes for theme - new naming convention */
+.bg-theme-primary { background-color: var(--bg-primary); }
+.bg-theme-secondary { background-color: var(--bg-secondary); }
+.bg-theme-card { background-color: var(--bg-card); }
+.bg-theme-hover { background-color: var(--bg-hover); }
+
+.text-theme-primary { color: var(--text-primary); }
+.text-theme-secondary { color: var(--text-secondary); }
+.text-theme-muted { color: var(--text-muted); }
+
+.border-theme { border-color: var(--border); }
+
+/* Legacy utility classes for backward compatibility */
+.bg-primary { background-color: var(--bg-primary); }
+.bg-card { background-color: var(--bg-card); }
+.bg-hover { background-color: var(--bg-hover); }
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-muted); }
+
+/* 为特定元素禁用过渡（如不需要动画的元素） */
+.no-transition {
+  transition: none !important;
 }
