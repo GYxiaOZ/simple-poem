@@ -172,6 +172,7 @@ export function PoemDetailPage() {
             pinyin={poem.pinyin}
             showPinyin={settings.showPinyin}
             onWordClick={handleWordClick}
+            annotations={poem.annotations}
           />
         </motion.div>
 
