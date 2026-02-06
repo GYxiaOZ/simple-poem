@@ -34,7 +34,7 @@ function AnimatedRoutes() {
 function App() {
   return (
     <ThemeProvider>
-      <BrowserRouter>
+      <BrowserRouter basename="/simple-poem">
         <AnimatedRoutes />
       </BrowserRouter>
     </ThemeProvider>
