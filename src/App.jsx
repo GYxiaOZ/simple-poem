@@ -1,7 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from './contexts';
-import { StageSelectPage, PoemListPage } from './pages';
+import { StageSelectPage, PoemListPage, PoemDetailPage } from './pages';
 
 function App() {
   return (
@@ -10,6 +10,7 @@ function App() {
         <Routes>
           <Route path="/" element={<StageSelectPage />} />
           <Route path="/list" element={<PoemListPage />} />
+          <Route path="/poem/:id" element={<PoemDetailPage />} />
         </Routes>
       </BrowserRouter>
     </ThemeProvider>
