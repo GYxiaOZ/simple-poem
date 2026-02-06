@@ -13,10 +13,10 @@ export function PinyinToggle({ showPinyin, onToggle }) {
       onClick={onToggle}
       title={showPinyin ? '隐藏拼音' : '显示拼音'}
       className={`flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-bold
-                  transition-all duration-200 active:scale-95 border-2 ${
+                  transition-all duration-200 active:scale-95 shadow-sm ${
         showPinyin
-          ? 'bg-accent text-[#1a1a1a] border-accent shadow-md'
-          : 'bg-bg-card text-text-secondary border-text-secondary/30 hover:border-text-secondary/50'
+          ? 'bg-accent text-[#1a1a1a] shadow-md'
+          : 'bg-bg-card text-text-secondary hover:bg-text-secondary/10'
       }`}
     >
       <Type className="w-4 h-4" />
