@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowLeft, Heart, Volume2, VolumeX, Settings } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowLeft, Heart, Volume2, VolumeX, Settings, ChevronLeft, ChevronRight } from 'lucide-react';
 import poemsData from '../data/poems.json';
 import { PinyinText, TTSPlayer, AnnotationPanel, PinyinToggle, SettingsPanel } from '../components';
 import { useLocalStorage, usePoemProgress, useTTS } from '../hooks';
@@ -26,6 +26,21 @@ export function PoemDetailPage() {
   // TTS Hook
   const { isPlaying, speakLines, stop } = useTTS({ defaultRate: 0.8 });
 
+  // 获取当前阶段的诗歌列表和相邻诗歌
+  const { prevPoem, nextPoem, currentIndex, totalCount } = useMemo(() => {
+    if (!poem) return { prevPoem: null, nextPoem: null, currentIndex: 0, totalCount: 0 };
+    
+    const stagePoems = poemsData.poems.filter(p => p.stage === poem.stage);
+    const currentIdx = stagePoems.findIndex(p => p.id === poem.id);
+    
+    return {
+      prevPoem: currentIdx > 0 ? stagePoems[currentIdx - 1] : null,
+      nextPoem: currentIdx < stagePoems.length - 1 ? stagePoems[currentIdx + 1] : null,
+      currentIndex: currentIdx + 1,
+      totalCount: stagePoems.length,
+    };
+  }, [poem]);
+
   // 记录阅读（只记录一次）
   useEffect(() => {
     if (poem && !hasRecorded) {
@@ -33,6 +48,13 @@ export function PoemDetailPage() {
       setHasRecorded(true);
     }
   }, [poem, recordRead, hasRecorded]);
+
+  // 切换诗歌时重置状态
+  useEffect(() => {
+    setHasRecorded(false);
+    setSelectedWord(null);
+    stop();
+  }, [id, stop]);
 
   // 清理TTS
   useEffect(() => {
@@ -73,6 +95,18 @@ export function PoemDetailPage() {
 
   const togglePinyin = () => {
     setSettings({ ...settings, showPinyin: !settings.showPinyin });
+  };
+
+  const handlePrev = () => {
+    if (prevPoem) {
+      navigate(`/poem/${prevPoem.id}`);
+    }
+  };
+
+  const handleNext = () => {
+    if (nextPoem) {
+      navigate(`/poem/${nextPoem.id}`);
+    }
   };
 
   const poemText = poem.content.join('\n');
@@ -213,6 +247,54 @@ export function PoemDetailPage() {
             点击诗中的文字可以查看注释
           </motion.p>
         )}
+
+        {/* 快速切换诗歌 */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5 }}
+          className="flex items-center justify-between gap-4 mt-8 pt-6 border-t border-text-secondary/10"
+        >
+          <button
+            onClick={handlePrev}
+            disabled={!prevPoem}
+            className={`flex items-center gap-2 px-4 py-3 rounded-xl transition-all ${
+              prevPoem
+                ? 'bg-bg-card hover:bg-text-secondary/10 text-text-primary shadow-sm'
+                : 'text-text-secondary/30 cursor-not-allowed'
+            }`}
+          >
+            <ChevronLeft className="w-5 h-5" />
+            <div className="text-left">
+              <p className="text-xs text-text-secondary">上一首</p>
+              {prevPoem && (
+                <p className="text-sm font-medium truncate max-w-[120px]">{prevPoem.title}</p>
+              )}
+            </div>
+          </button>
+
+          <div className="text-center">
+            <p className="text-xs text-text-secondary">{currentIndex} / {totalCount}</p>
+          </div>
+
+          <button
+            onClick={handleNext}
+            disabled={!nextPoem}
+            className={`flex items-center gap-2 px-4 py-3 rounded-xl transition-all ${
+              nextPoem
+                ? 'bg-bg-card hover:bg-text-secondary/10 text-text-primary shadow-sm'
+                : 'text-text-secondary/30 cursor-not-allowed'
+            }`}
+          >
+            <div className="text-right">
+              <p className="text-xs text-text-secondary">下一首</p>
+              {nextPoem && (
+                <p className="text-sm font-medium truncate max-w-[120px]">{nextPoem.title}</p>
+              )}
+            </div>
+            <ChevronRight className="w-5 h-5" />
+          </button>
+        </motion.div>
       </main>
 
       {/* 注释面板 */}
