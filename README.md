@@ -1,16 +1,44 @@
-# React + Vite
+# 古诗启蒙
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+专为 0-6 岁婴幼儿设计的古诗词学习应用。
 
-Currently, two official plugins are available:
+## 功能特性
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- 📚 50 首精选唐诗，分年龄段（0-2/2-4/4-6岁）
+- 🔊 AI 语音朗读，帮助感知韵律
+- 📝 拼音标注，可切换显示
+- 📖 字词注释，点击查阅
+- 💾 学习进度记录
+- ⭐ 收藏功能
+- 🌙 暗黑模式支持
 
-## React Compiler
+## 技术栈
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 18 + Vite
+- React Router v6
+- Tailwind CSS
+- Framer Motion
+- Web Speech API
 
-## Expanding the ESLint configuration
+## 本地开发
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+## 生产构建
+
+```bash
+npm run build
+```
+
+构建输出在 `dist` 目录。
+
+## 部署
+
+`dist` 目录可部署到任何静态托管服务：
+- Vercel
+- Netlify
+- GitHub Pages
+- 阿里云 OSS
