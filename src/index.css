@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+:root {
+  /* Light theme */
+  --bg-primary: #FFFDF5;
+  --bg-card: #FFFFFF;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --accent: #FFB347;
+  --accent-green: #90EE90;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #1A1A2E;
+  --bg-card: #252540;
+  --text-primary: #E8E8E8;
+  --text-secondary: #A0A0A0;
+  --accent: #FFA726;
+  --accent-green: #81C784;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
