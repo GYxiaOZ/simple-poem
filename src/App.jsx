@@ -31,10 +31,19 @@ function AnimatedRoutes() {
   );
 }
 
+/**
+ * 获取路由的 basename
+ * 从环境变量读取，开发环境使用 /，生产环境使用 /simple-poem
+ * @returns {string} basename 值
+ */
+function getBasename() {
+  return import.meta.env.VITE_BASENAME || '/';
+}
+
 function App() {
   return (
     <ThemeProvider>
-      <BrowserRouter basename="/simple-poem">
+      <BrowserRouter basename={getBasename()}>
         <AnimatedRoutes />
       </BrowserRouter>
     </ThemeProvider>
