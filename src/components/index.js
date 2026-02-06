@@ -5,3 +5,4 @@ export { TTSPlayer } from './TTSPlayer';
 export { AnnotationPanel } from './AnnotationPanel';
 export { PinyinToggle } from './PinyinToggle';
 export { SettingsPanel } from './SettingsPanel';
+export { PageTransition } from './PageTransition';

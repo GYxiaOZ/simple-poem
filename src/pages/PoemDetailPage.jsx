@@ -105,18 +105,26 @@ export function PoemDetailPage() {
             />
 
             {/* 收藏按钮 */}
-            <button
+            <motion.button
               onClick={() => toggleFavorite(poem.id)}
+              whileTap={{ scale: 0.85 }}
               className="p-2 hover:bg-text-secondary/10 rounded-full transition-colors"
             >
-              <Heart
-                className={`w-6 h-6 ${
-                  isFavorite(poem.id)
-                    ? 'fill-accent text-accent'
-                    : 'text-text-secondary'
-                }`}
-              />
-            </button>
+              <motion.div
+                key={isFavorite(poem.id) ? 'liked' : 'unliked'}
+                initial={{ scale: 0.5 }}
+                animate={{ scale: 1 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 15 }}
+              >
+                <Heart
+                  className={`w-6 h-6 ${
+                    isFavorite(poem.id)
+                      ? 'fill-accent text-accent'
+                      : 'text-text-secondary'
+                  }`}
+                />
+              </motion.div>
+            </motion.button>
 
             {/* 播放按钮 */}
             <button
