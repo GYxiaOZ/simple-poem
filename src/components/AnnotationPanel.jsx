@@ -21,7 +21,7 @@ export function AnnotationPanel({ isOpen, word, annotation, onClose }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/30 z-40"
+            className="fixed inset-0 bg-black/60 z-40 backdrop-blur-sm"
           />
           
           {/* 底部面板 */}
