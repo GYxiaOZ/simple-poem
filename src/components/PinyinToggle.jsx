@@ -15,7 +15,7 @@ export function PinyinToggle({ showPinyin, onToggle }) {
       className={`flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-bold
                   transition-all duration-200 active:scale-95 border-2 ${
         showPinyin
-          ? 'bg-accent text-white border-accent shadow-md'
+          ? 'bg-accent text-[#1a1a1a] border-accent shadow-md'
           : 'bg-bg-card text-text-secondary border-text-secondary/30 hover:border-text-secondary/50'
       }`}
     >
